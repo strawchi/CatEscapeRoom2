@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- make sure you LINK the HTML and CSS files together -->
+    <link rel="stylesheet" href="style.css" />
+    <title>The Layout</title>
+  </head>
+  <body>
+    <!-- children of the body element -->
+    <div id="leave" class="exit"></div>
+    <div class="dialogue">
+      <img
+        class="clickable"
+        onclick="talking()"
+        id="talk"
+        src="images/txt4.png"
+      />
+    </div>
+    <div class="brow">
+      <img
+        class="cage gone clickable2"
+        id="left"
+        onclick="showModal()"
+        src="images/cage.png"
+      />
+      <img
+        class="hammer gone"
+        id="box"
+        onclick="openPuzzModal()"
+        src="images/tool.png"
+      />
+      <img
+        id="mid"
+        class="arrow clickable gone"
+        onclick="showModal2()"
+        src="images/arrow.png"
+      />
+      <img
+        class="key"
+        id="golden"
+        onclick="keyClicked()"
+        src="images/key.png"
+      />
+    </div>
+    <div class="trow">
+      <div class="box"></div>
+      <div id="inventory" class="gone center-content thebox">
+        <img
+          src=""
+          id="slot"
+          class="clickable"
+          draggable="false"
+          onclick="hammerCursor()"
+        />
+      </div>
+      <div class="box"></div>
+    </div>
+    <div class="modal center-content" id="theModal">
+      <span class="close" onclick="hideModal()">&times;</span>
+      <div class="modal-body2">
+        <div class="brow center-content">
+          <img src="images/vic!.jpg" />
+        </div>
+        <div class="eye"></div>
+        <div class="trow center-content">
+          <h1>
+            A mutant kitty inside this cage! These people are sick! I don't see
+            a way to open it.
+          </h1>
+        </div>
+      </div>
+    </div>
+    <div class="modal center-content" id="2ndModal">
+      <span class="close" onclick="hideModal2()">&times;</span>
+      <div class="modal-body2">
+        <div class="mrow center-content">
+          <img src="images/boarded.png" id="open" onclick="door()" class="" />
+        </div>
+        <div class="trow center-content">
+          <h1 id="txt">
+            There's a boarded up door! I need something to pry it open...
+          </h1>
+        </div>
+      </div>
+    </div>
+    <div class="modal center-content" id="toolModal">
+      <span class="close" onclick="puzzModal()">&times;</span>
+      <div class="modal-body2 center-content">
+        <img src="images/upclose_tool.png" />
+        <div class="box1 clickable" onclick="code(this, 'pink')"></div>
+        <div class="box2 clickable" onclick="code(this, 'yellow')"></div>
+        <div class="box3 clickable" onclick="code(this, 'red')"></div>
+        <div class="box4 clickable" onclick="code(this, 'cyan')"></div>
+      </div>
+    </div>
+    <div class="modal center-content" id="3rdModal">
+      <div class="modal-body2">
+        <div class="mrow center-content">
+          <img src="images/hammer.png" />
+        </div>
+        <div class="trow center-content">
+          <h1>In the toolbox, there's a hammer!</h1>
+        </div>
+        <div class="trow center-content">
+          <button class="" onclick="hideModal3()">Collect!</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal center-content" id="buttonModal">
+      <div class="modal-body">
+        <div class="cols center-content">
+          <img
+            class="clickable"
+            draggable="false"
+            onclick="pressedButton()"
+            src="images/emer.png"
+          />
+        </div>
+        <div class="cols center-content">
+          <img src="images/sticky.png" />
+          <h2>
+            Dear Andy, this button is to unlock the cage in the other room!
+            Please do not press!! From, Lolita.
+          </h2>
+        </div>
+      </div>
+    </div>
+    <div class="modal2 black center-content" id="gameover">
+      <div class="modal-over black" id="gameover">
+        <div class="lolrow center-content">
+          <img src="images/scary_lolita.png" />
+        </div>
+        <div class="smallest-row center-content">
+          <h1>
+            Stop snooping through my things!! That's it get out of here!!!
+          </h1>
+        </div>
+        <div class="smallest-row center-content">
+          <button onclick="retryClicked()">RETRY</button>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
