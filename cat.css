@@ -1,0 +1,423 @@
+/* the 100vh and 100vw set the size of the body to fill the viewport (screen) */
+@import url("https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Crafty+Girls&family=Rubik+Wet+Paint&display=swap");
+body {
+  height: 100vh;
+  width: 100vw;
+  display: block;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("images/evil_lab.webp");
+  margin: 0;
+  background-size: 100% 100%;
+}
+.exit {
+  height: 60%;
+  width: 8%;
+  position: fixed;
+  left: 6%;
+  top: 30%;
+}
+.cols {
+  height: 100%;
+  width: 50%;
+}
+/* classes to specify color */
+.box {
+  height: 75%;
+  width: calc(100% * 4 / 9);
+}
+
+.thebox {
+  height: 75%;
+  width: calc(100% / 12);
+  border-top: 15px dashed darkred;
+  border-bottom: 15px dashed darkred;
+  border-right: 15px dashed darkred;
+  border-left: 15px dashed darkred;
+  z-index: 11;
+}
+.rows {
+  height: 50%;
+  width: 100%;
+  display: flex;
+}
+.trow {
+  height: 20%;
+  width: 100%;
+  display: flex;
+}
+.srow {
+  height: 20%;
+  width: 100%;
+}
+.lolrow {
+  height: 70%;
+  width: 100%;
+}
+.smallest-row {
+  height: 15%;
+  width: 100%;
+}
+button {
+  background-color: #7e0000;
+  color: #ffffff;
+  height: 45%;
+  width: 15%;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 150%;
+  transition: 0.3s ease;
+}
+button:hover {
+  filter: drop-shadow(0 0 1px red) drop-shadow(0 0 4px red)
+    drop-shadow(0 0 4px red) brightness(150%);
+  transform: scale(1.05);
+  cursor: pointer;
+}
+button:active {
+  transform: scale(0.95);
+  filter: brightness(80%);
+}
+.eye {
+  position: fixed;
+  left: 50.5%;
+  top: 25%;
+  height: 2%;
+  width: 2%;
+  background-color: rgb(255, 105, 180, 0.5);
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff69b4, 0 0 25px #ff69b4, 0 0 50px #ff69b4,
+    0 0 80px #ff69b4, 0 0 120px rgb(255, 105, 180);
+  animation: rainbow 10s infinite;
+}
+.box1 {
+  position: fixed;
+  left: 58.5%;
+  top: 39%;
+  height: 50px;
+  width: 50px;
+  background-color: #ff69b4;
+  transition: 0.3s ease;
+}
+.box2 {
+  position: fixed;
+  left: 58.5%;
+  top: 44%;
+  height: 50px;
+  width: 50px;
+  background-color: #d2c600;
+  transition: 0.3s ease;
+}
+.box3 {
+  position: fixed;
+  left: 39%;
+  top: 44%;
+  height: 50px;
+  width: 50px;
+  background-color: #740000;
+  transition: 0.3s ease;
+}
+.box4 {
+  position: fixed;
+  left: 39%;
+  top: 39%;
+  height: 50px;
+  width: 50px;
+  background-color: #78cbd2;
+  transition: 0.3s ease;
+}
+
+@keyframes rainbow {
+  0% {
+    background-color: rgb(255, 105, 180, 0.5);
+    box-shadow: 0 0 10px #ff69b4, 0 0 25px #ff69b4, 0 0 50px #ff69b4,
+      0 0 80px #ff69b4, 0 0 120px #ff69b4;
+  }
+  25% {
+    background-color: rgb(210, 198, 0, 0.5);
+    box-shadow: 0 0 10px #d2c600, 0 0 25px #d2c600, 0 0 50px #d2c600,
+      0 0 80px #d2c600, 0 0 120px #d2c600;
+  }
+  50% {
+    background-color: rgb(120, 202, 210, 0.5);
+    box-shadow: 0 0 10px #78cbd2, 0 0 25px #78cbd2, 0 0 50px #78cbd2,
+      0 0 80px #78cbd2, 0 0 120px #78cbd2;
+  }
+  75% {
+    background-color: rgba(199, 6, 6, 0.5);
+    box-shadow: 0 0 10px #c70606, 0 0 25px #c70606, 0 0 50px #c70606,
+      0 0 80px #c70606, 0 0 120px #c70606;
+  }
+  100% {
+    background-color: rgb(255, 105, 180, 0.5);
+    box-shadow: 0 0 10px #ff69b4, 0 0 25px #ff69b4, 0 0 50px #ff69b4,
+      0 0 80px #ff69b4, 0 0 120px #ff69b4;
+  }
+}
+
+.mrow {
+  height: 60%;
+  width: 100%;
+  display: flex;
+}
+.brow {
+  height: 80%;
+  width: 100%;
+}
+.smallcol {
+  height: 100%;
+  width: 10%;
+}
+.medcol {
+  height: 100%;
+  width: 35%;
+  display: block;
+}
+.bigcol {
+  height: 100%;
+  width: 45%;
+  display: block;
+}
+h1 {
+  color: #ca1b22;
+  font-family: "Rubik Wet Paint", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  margin: 5vw;
+  text-align: center;
+}
+h2 {
+  color: black;
+  position: fixed;
+  width: 20%;
+  height: 60%;
+  font-family: "Crafty Girls", cursive;
+  font-weight: 400;
+  text-align: center;
+  top: 40%;
+}
+.dialogue {
+  position: fixed;
+  left: 35%;
+  bottom: -5%;
+  width: 100%;
+  height: 40%;
+}
+.cage {
+  max-height: 30%;
+  max-width: 30%;
+  position: fixed;
+  left: 25%;
+  top: 50%;
+  transform: scaleX(-1);
+  transition: 0.3s ease;
+  filter: brightness(50%);
+}
+.hammer {
+  max-height: 10%;
+  max-width: 10%;
+  position: fixed;
+  right: 24%;
+  bottom: 34%;
+  transition: 0.3s ease;
+  filter: brightness(50%);
+}
+
+.ham {
+  max-height: 10%;
+  max-width: 10%;
+  position: fixed;
+  right: 24%;
+  bottom: 34%;
+  filter: brightness(50%);
+}
+.hammer:hover {
+  filter: drop-shadow(0 0 5px red) drop-shadow(0 0 10px red)
+    drop-shadow(0 0 20px red) brightness(100%);
+  transform: scale(1.2);
+  cursor: pointer;
+}
+.hammer:active {
+  transform: scale(0.95);
+  filter: brightness(80%);
+}
+.arrow {
+  max-height: 10%;
+  max-width: 10%;
+  position: fixed;
+  right: 45%;
+  top: 40%;
+  transition: 0.3s ease;
+  filter: brightness(50%);
+}
+
+.key {
+  display: none;
+  max-height: 5%;
+  max-width: 10%;
+  position: fixed;
+  right: 20%;
+  bottom: 22%;
+  transition: 0.3s ease;
+}
+.key:hover {
+  filter: drop-shadow(0 0 5px gold) drop-shadow(0 0 10px gold)
+    drop-shadow(0 0 20px gold) brightness(120%);
+  transform: scale(1.2);
+  cursor: pointer;
+}
+.key:active {
+  transform: scale(0.95);
+  filter: brightness(80%);
+}
+.lolita {
+  height: 50%;
+  max-width: 100%;
+  position: fixed;
+  left: 10%;
+  top: 40%;
+}
+.desk {
+  max-height: 50%;
+  max-width: 50%;
+  position: fixed;
+  right: 14%;
+  bottom: 10%;
+}
+
+.desk2 {
+  max-height: 27%;
+  max-width: 50%;
+  position: fixed;
+  right: 14%;
+  bottom: 10%;
+}
+.poster {
+  max-height: 20%;
+  max-width: 20%;
+  position: fixed;
+  right: 45%;
+  top: 40%;
+  transition: 0.3s ease;
+}
+/* changes to the style when the user HOVERS */
+.clickable:hover {
+  transform: scale(1.04);
+  filter: brightness(100%);
+  cursor: pointer;
+}
+/* changes to the style when the user CLICKS */
+.clickables:active {
+  transform: scale(0.98);
+}
+.clickables:hover {
+  transform: scale(1.04);
+  filter: brightness(100%);
+}
+/* changes to the style when the user CLICKS */
+.clickable:active {
+  transform: scale(0.98);
+}
+/* changes to the style when the user HOVERS */
+.clickable2:hover {
+  filter: brightness(100%);
+  transform: scaleX(-1) scale(1.04);
+  cursor: pointer;
+}
+/* changes to the style when the user CLICKS */
+.clickable2:active {
+  transform: scaleX(-1) scale(0.98);
+}
+.center-content {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+img {
+  max-height: 90%;
+  max-width: 90%;
+}
+/* classes to specify color */
+.green {
+  background-color: #008d24;
+}
+.light_blue {
+  background-color: #0b69c0;
+}
+.purple {
+  background-color: #3a246d;
+}
+.red {
+  background-color: #ca1b22;
+}
+.orange {
+  background-color: #ea6626;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  background-color: #1c1c1c;
+  opacity: 0.95;
+}
+.modal2 {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+}
+
+/* Don't cover the entire screen */
+
+.modal-body2 {
+  position: fixed;
+  top: 10%;
+  width: 40%;
+  height: 60%;
+  background-color: black;
+  opacity: 1;
+  margin: 0;
+}
+.modal-body {
+  display: flex;
+  width: 80%;
+  height: 80%;
+  background-color: black;
+  opacity: 1;
+  margin: 0;
+}
+.modal-over {
+  width: 80%;
+  height: 80%;
+  background-color: black;
+  opacity: 1;
+  margin: 0;
+  border: 3px solid red;
+}
+.close {
+  color: #aaaaaa;
+  position: fixed;
+  z-index: 1;
+  top: 9%;
+  right: 31%;
+  font-size: 50px;
+  font-weight: bold;
+  transition: color 0.5s ease;
+}
+.gone {
+  display: none;
+}
+.close:hover,
+.close:focus {
+  transition: color 0.25s ease;
+  color: #ff0505;
+  text-decoration: none;
+}
