@@ -212,6 +212,6 @@ function keyClicked() {
 function nextEscapeRoomPage() {
   document.getElementById("openSound").play();
   setTimeout(function () {
-  window.location.href = "https://jwd6dq.csb.app/";
+  window.location.href = "https://mastermarius2.github.io/HideFromEricRoom3/";
 }, 2000);
 }
