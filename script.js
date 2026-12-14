@@ -16,7 +16,7 @@ function nextStoryScene() {
   if (currentStoryScene == 4) {
     if (audioIsPlaying == false) {
       document.getElementById("scary").volume = 0.75;
-      
+
       document.getElementById("scary").play();
       audioIsPlaying = true;
     }
@@ -46,7 +46,6 @@ function hideModal() {
 }
 function showModal2() {
   document.getElementById("2ndModal").style.display = "flex";
-  
 }
 function hideModal2() {
   document.getElementById("2ndModal").style.display = "none";
@@ -73,31 +72,31 @@ function hammerCursor() {
     document.body.style.cursor = "url('images/ham_cursor.png'), auto";
     console.log("urmomma");
     document.getElementById("txt").innerText = "I think I can use this...";
-    document.getElementById("slot").classList.add("translucent");;
+    document.getElementById("slot").classList.add("translucent");
     hammerMouse = true;
     document.getElementById("open").classList.add("clickables");
   } else if (hammerMouse === true) {
     document.body.style.cursor = "default";
-    document.getElementById("slot").classList.remove("translucent");;
+    document.getElementById("slot").classList.remove("translucent");
     hammerMouse = false;
     document.getElementById("open").classList.remove("clickables");
-    document.getElementById("txt").innerText = "There's a boarded up door! I need something to pry it open...";
+    document.getElementById("txt").innerText =
+      "There's a boarded up door! I need something to pry it open...";
   }
 }
 let door_open = false;
 function door() {
   if (door_open == true) {
-    
     document.getElementById("scare").play();
-      hideModal2();
-    document.body.style.backgroundImage = "url('images/scary_lol.png')";
+    hideModal2();
+    document.body.style.backgroundImage = "url('images/evil_lol.png')";
     document.getElementById("box").classList.add("gone");
     document.getElementById("left").classList.add("gone");
     document.getElementById("mid").classList.add("gone");
     document.getElementById("inventory").classList.add("gone");
     setTimeout(function () {
-    document.getElementById("storyModal").style.display = "flex";
-  }, 3500);
+      document.getElementById("storyModal").style.display = "flex";
+    }, 3500);
   } else if (hammerMouse == true) {
     document.getElementById("wood").play();
     document.body.style.cursor = "default";
@@ -129,7 +128,7 @@ function pressedButton() {
   document.getElementById("mid").classList.remove("clickable");
   document.getElementById("mid").setAttribute("onclick", "");
   setTimeout(function () {
-    document.body.style.backgroundImage = "url('images/scary_lol.png')";
+    document.body.style.backgroundImage = "url('images/evil_lol.png')";
     document.getElementById("storyModal").style.display = "flex";
     document.getElementById("buttonModal").style.display = "none";
     lolitaGone = true;
@@ -212,6 +211,6 @@ function keyClicked() {
 function nextEscapeRoomPage() {
   document.getElementById("openSound").play();
   setTimeout(function () {
-  window.location.href = "https://mastermarius2.github.io/HideFromEricRoom3/";
-}, 2000);
+    window.location.href = "https://jwd6dq.csb.app/";
+  }, 2000);
 }
