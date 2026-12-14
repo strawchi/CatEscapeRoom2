@@ -10,11 +10,79 @@ body {
   margin: 0;
   background-size: 100% 100%;
 }
+.story-modal {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  justify-content: center;
+  align-items: flex-end;
+  font-family: monospace;
+  color: white;
+}
+
+.story-content {
+  position: relative;
+  width: 90%;
+  max-width: 1100px;
+  margin-bottom: 4vh;
+  padding: 25px 35px;
+  box-sizing: border-box;
+  font-family: "Rubik Wet Paint", cursive;
+  background: rgba(10, 13, 11, 0.95);
+  border: 2px solid #819477;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.story-scene {
+  display: none;
+  min-height: 110px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.story-scene.active {
+  display: flex;
+}
+
+.story-indicator {
+  color: #a6c49b;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.story-scene p {
+  font-size: 21px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  margin: 0;
+}
+#storyContinue {
+  display: block;
+  margin: 15px 0 0 auto;
+  padding: 12px 25px;
+  background: #354b35;
+  color: #d8e8ce;
+  border: 1px solid #8da77e;
+  border-radius: 5px;
+  font-family: monospace;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
 .exit {
   height: 60%;
-  width: 8%;
+  width: 15%;
   position: fixed;
-  left: 6%;
   top: 30%;
 }
 .cols {
@@ -27,7 +95,7 @@ body {
   width: calc(100% * 4 / 9);
 }
 
-.thebox {
+/* .thebox {
   height: 75%;
   width: calc(100% / 12);
   border-top: 15px dashed darkred;
@@ -35,7 +103,40 @@ body {
   border-right: 15px dashed darkred;
   border-left: 15px dashed darkred;
   z-index: 11;
+} */
+.thebox {
+  width: 140px;
+  height: 140px;
+
+  z-index: 11;
+  background:
+    linear-gradient(white, white) top left,
+    linear-gradient(white, white) top left,
+    linear-gradient(white, white) top right,
+    linear-gradient(white, white) top right,
+    linear-gradient(white, white) bottom left,
+    linear-gradient(white, white) bottom left,
+    linear-gradient(white, white) bottom right,
+    linear-gradient(white, white) bottom right;
+
+  background-size:
+    40px 3px,
+    3px 40px,
+    40px 3px,
+    3px 40px,
+    40px 3px,
+    3px 40px,
+    40px 3px,
+    3px 40px;
+
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
 }
+
 .rows {
   height: 50%;
   width: 100%;
@@ -79,14 +180,11 @@ button:active {
 }
 .eye {
   position: fixed;
-  left: 50.5%;
-  top: 25%;
-  height: 2%;
-  width: 2%;
-  background-color: rgb(255, 105, 180, 0.5);
+  left: 47%;
+  top: 20%;
+  height: 10%;
+  width: 6%;
   border-radius: 50%;
-  box-shadow: 0 0 10px #ff69b4, 0 0 25px #ff69b4, 0 0 50px #ff69b4,
-    0 0 80px #ff69b4, 0 0 120px rgb(255, 105, 180);
   animation: rainbow 10s infinite;
 }
 .box1 {
@@ -129,28 +227,39 @@ button:active {
 @keyframes rainbow {
   0% {
     background-color: rgb(255, 105, 180, 0.5);
-    box-shadow: 0 0 10px #ff69b4, 0 0 25px #ff69b4, 0 0 50px #ff69b4,
-      0 0 80px #ff69b4, 0 0 120px #ff69b4;
+    box-shadow: 0 0 10px rgb(255, 105, 180, 0.5),
+      0 0 25px rgb(255, 105, 180, 0.5), 0 0 50px rgb(255, 105, 180, 0.5),
+      0 0 80px rgb(255, 105, 180, 0.5), 0 0 120px rgb(255, 105, 180, 0.5);
   }
-  25% {
+  20% {
+    background-color: rgb(255, 105, 180, 0.5);
+    box-shadow: 0 0 10px rgb(255, 105, 180, 0.5),
+      0 0 25px rgb(255, 105, 180, 0.5), 0 0 50px rgb(255, 105, 180, 0.5),
+      0 0 80px rgb(255, 105, 180, 0.5), 0 0 120px rgb(255, 105, 180, 0.5);
+  }
+  40% {
     background-color: rgb(210, 198, 0, 0.5);
-    box-shadow: 0 0 10px #d2c600, 0 0 25px #d2c600, 0 0 50px #d2c600,
-      0 0 80px #d2c600, 0 0 120px #d2c600;
+    box-shadow: 0 0 10px rgb(210, 198, 0, 0.5), 0 0 25px rgb(210, 198, 0, 0.5),
+      0 0 50px rgb(210, 198, 0, 0.5), 0 0 80px rgb(210, 198, 0, 0.5),
+      0 0 120px rgb(210, 198, 0, 0.5);
   }
-  50% {
+  60% {
     background-color: rgb(120, 202, 210, 0.5);
-    box-shadow: 0 0 10px #78cbd2, 0 0 25px #78cbd2, 0 0 50px #78cbd2,
-      0 0 80px #78cbd2, 0 0 120px #78cbd2;
+    box-shadow: 0 0 10px rgb(120, 202, 210, 0.5),
+      0 0 25px rgb(120, 202, 210, 0.5), 0 0 50px rgb(120, 202, 210, 0.5),
+      0 0 80px rgb(120, 202, 210, 0.5), 0 0 120px rgb(120, 202, 210, 0.5);
   }
-  75% {
+  80% {
     background-color: rgba(199, 6, 6, 0.5);
-    box-shadow: 0 0 10px #c70606, 0 0 25px #c70606, 0 0 50px #c70606,
-      0 0 80px #c70606, 0 0 120px #c70606;
+    box-shadow: 0 0 10px rgba(199, 6, 6, 0.5), 0 0 25px rgba(199, 6, 6, 0.5),
+      0 0 50px rgba(199, 6, 6, 0.5), 0 0 80px rgba(199, 6, 6, 0.5),
+      0 0 120px rgba(199, 6, 6, 0.5);
   }
   100% {
     background-color: rgb(255, 105, 180, 0.5);
-    box-shadow: 0 0 10px #ff69b4, 0 0 25px #ff69b4, 0 0 50px #ff69b4,
-      0 0 80px #ff69b4, 0 0 120px #ff69b4;
+    box-shadow: 0 0 10px rgb(255, 105, 180, 0.5),
+      0 0 25px rgb(255, 105, 180, 0.5), 0 0 50px rgb(255, 105, 180, 0.5),
+      0 0 80px rgb(255, 105, 180, 0.5), 0 0 120px rgb(255, 105, 180, 0.5);
   }
 }
 
@@ -300,6 +409,9 @@ h2 {
   transition: 0.3s ease;
 }
 /* changes to the style when the user HOVERS */
+.clickable {
+  transition: 0.3s ease;
+}
 .clickable:hover {
   transform: scale(1.04);
   filter: brightness(100%);
@@ -400,7 +512,6 @@ img {
   background-color: black;
   opacity: 1;
   margin: 0;
-  border: 3px solid red;
 }
 .close {
   color: #aaaaaa;
@@ -414,6 +525,9 @@ img {
 }
 .gone {
   display: none;
+}
+.translucent {
+  opacity: 0.5;
 }
 .close:hover,
 .close:focus {
