@@ -10,14 +10,6 @@
   <body>
     <!-- children of the body element -->
     <div id="leave" class="exit"></div>
-    <div class="dialogue">
-      <img
-        class="clickable"
-        onclick="talking()"
-        id="talk"
-        src="images/txt4.png"
-      />
-    </div>
     <div class="brow">
       <img
         class="cage gone clickable2"
@@ -45,7 +37,7 @@
       />
     </div>
     <div class="trow">
-      <div class="box"></div>
+      <div class="box center-content"></div>
       <div id="inventory" class="gone center-content thebox">
         <img
           src=""
@@ -75,7 +67,7 @@
     <div class="modal center-content" id="2ndModal">
       <span class="close" onclick="hideModal2()">&times;</span>
       <div class="modal-body2">
-        <div class="mrow center-content">
+        <div class="brow center-content">
           <img src="images/boarded.png" id="open" onclick="door()" class="" />
         </div>
         <div class="trow center-content">
@@ -127,6 +119,7 @@
         </div>
       </div>
     </div>
+
     <div class="modal2 black center-content" id="gameover">
       <div class="modal-over black" id="gameover">
         <div class="lolrow center-content">
@@ -142,6 +135,64 @@
         </div>
       </div>
     </div>
+
+    <div id="storyModal" class="story-modal">
+      <div class="story-content">
+        <div class="story-scene active">
+          <div class="story-indicator">1 / 4</div>
+          <p>What is this place? And most importantly...</p>
+        </div>
+        <div class="story-scene">
+          <div class="story-indicator">2 / 4</div>
+          <p>Why is this in the school???</p>
+        </div>
+        <div class="story-scene">
+          <div class="story-indicator">3 / 4</div>
+          <p>So weird...</p>
+        </div>
+        <div class="story-scene">
+          <div class="story-indicator">4 / 4</div>
+          <p>I gotta figure out what’s going on here.</p>
+        </div>
+        <div class="story-scene">
+          <div class="story-indicator">1 / 2</div>
+          <p>What are you doing here??</p>
+        </div>
+        <div class="story-scene">
+          <div class="story-indicator">2 / 2</div>
+          <p>Fine, you can stay…Just don’t do anything funny!!</p>
+        </div>
+        <div class="story-scene">
+          <div class="story-indicator">1 / 2</div>
+          <p>What was that?</p>
+        </div>
+        <div class="story-scene">
+          <div class="story-indicator">2 / 2</div>
+          <p>
+            Oh no...You stay right where you are! I’ll deal with you later...
+          </p>
+        </div>
+
+        <button id="storyContinue" onclick="nextStoryScene()">
+          CONTINUE →
+        </button>
+      </div>
+    </div>
+    <audio src="sounds/no.wav" type="audio/wav" id="nope"></audio>
+    <audio src="sounds/yes.wav" type="audio/wav" id="yep"></audio>
+    <audio src="sounds/Opening_Box.wav" type="audio/wav" id="opens"></audio>
+    <audio src="sounds/buttonSound.wav" type="audio/wav" id="clicky"></audio>
+    <audio src="sounds/crashyCats.wav" type="audio/wav" id="crash"></audio>
+    <audio src="sounds/JUMP.mp3" type="audio/mp3" id="scare"></audio>
+    <audio src="sounds/creak.mp3" type="audio/mp3" id="openSound"></audio>
+    <audio src="sounds/meow.mp3" type="audio/mp3" id="cat"></audio>
+    <audio src="sounds/break.mp3" type="audio/mp3" id="wood"></audio>
+    <audio
+      src="sounds/scaryMusic.wav"
+      loop="true"
+      type="audio/wav"
+      id="scary"
+    ></audio>
     <script src="script.js"></script>
   </body>
 </html>
